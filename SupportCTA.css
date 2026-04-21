@@ -1,0 +1,105 @@
+.support-section {
+  padding: 60px 24px 40px;
+}
+
+.support-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 64px 56px;
+  background: linear-gradient(135deg, #1a0b28 0%, #0d0d12 60%);
+  border: 1px solid rgba(178, 36, 239, 0.2);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.support-glow-1 {
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(178, 36, 239, 0.35) 0%, transparent 65%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: drift-1 12s ease-in-out infinite;
+}
+
+.support-glow-2 {
+  position: absolute;
+  bottom: -40%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(200, 64, 249, 0.25) 0%, transparent 65%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: drift-2 14s ease-in-out infinite;
+}
+
+@keyframes drift-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, 20px); }
+}
+
+@keyframes drift-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -20px); }
+}
+
+.support-text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.support-text h2 {
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.support-text .grad {
+  background: linear-gradient(135deg, #e97bff 0%, #b224ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+
+.support-text p {
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.support-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .support-cta {
+    flex-direction: column;
+    padding: 48px 32px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 500px) {
+  .support-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .support-actions .btn {
+    width: 100%;
+  }
+}
